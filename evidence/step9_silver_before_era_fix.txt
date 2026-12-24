@@ -1,0 +1,131 @@
+bronze rows: 320280
+
+=== ROW RECONCILIATION ===
+bronze 320,280 = silver 320,280 + quarantined 0 + duplicates removed 0
+reconciles: True
+
+=== BEFORE / AFTER CLEANING ===
+city distinct values: bronze 97 -> silver 90
+facility_type distinct values: bronze 530 -> silver 476
+addresses with leading/trailing spaces: bronze 246014 -> silver 0
+
+=== VIOLATIONS TABLE ===
+rows in silver_violations: 1035326 | sum of violation_count in silver: 1035326
++--------------+-----+--------------------------------------------------------------------------------------------------------------------+
+|violation_code|n    |example_title                                                                                                       |
++--------------+-----+--------------------------------------------------------------------------------------------------------------------+
+|55            |87262|PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN                                                                   |
+|38            |78539|VENTILATION: ROOMS AND EQUIPMENT VENTED AS REQUIRED: PLUMBING: INSTALLED AND MAINTAINED                             |
+|34            |71800|FLOORS: CONSTRUCTED PER CODE, CLEANED, GOOD REPAIR, COVING INSTALLED, DUST-LESS CLEANING METHODS USED               |
+|33            |67714|FOOD AND NON-FOOD CONTACT EQUIPMENT UTENSILS CLEAN, FREE OF ABRASIVE DETERGENTS                                     |
+|35            |66005|WALLS, CEILINGS, ATTACHED EQUIPMENT CONSTRUCTED PER CODE: GOOD REPAIR, SURFACES CLEAN AND DUST-LESS CLEANING METHODS|
+|32            |55401|FOOD AND NON-FOOD CONTACT SURFACES PROPERLY DESIGNED, CONSTRUCTED AND MAINTAINED                                    |
+|41            |40625|PREMISES MAINTAINED FREE OF LITTER, UNNECESSARY ARTICLES, CLEANING  EQUIPMENT PROPERLY STORED                       |
+|47            |40152|FOOD & NON-FOOD CONTACT SURFACES CLEANABLE, PROPERLY DESIGNED, CONSTRUCTED & USED                                   |
+|36            |36054|LIGHTING: REQUIRED MINIMUM FOOT-CANDLES OF LIGHT PROVIDED, FIXTURES SHIELDED                                        |
+|49            |31706|NON-FOOD/FOOD CONTACT SURFACES CLEAN                                                                                |
++--------------+-----+--------------------------------------------------------------------------------------------------------------------+
+only showing top 10 rows
+
+
+=== DATA QUALITY RESULTS ===
++-----------------------------+--------+-------+------+--------+
+|rule                         |severity|checked|failed|pass_pct|
++-----------------------------+--------+-------+------+--------+
+|invalid_inspection_id        |error   |320280 |0     |100.0   |
+|invalid_inspection_date      |error   |320280 |0     |100.0   |
+|invalid_results              |error   |320280 |0     |100.0   |
+|missing_dba_name             |error   |320280 |0     |100.0   |
+|fail_without_violations      |warning |320280 |3675  |98.85   |
+|conditions_without_violations|warning |320280 |962   |99.7    |
+|state_outside_il             |warning |320280 |25    |99.99   |
+|missing_coordinates          |warning |320280 |1070  |99.67   |
+|risk_not_classified          |warning |320280 |178   |99.94   |
+|missing_facility_type        |warning |320280 |5366  |98.32   |
+|duplicate_inspection_id      |error   |320280 |0     |100.0   |
++-----------------------------+--------+-------+------+--------+
+
+=== QUARANTINE (invalid records kept for review) rows: 0 ===
+
+=== SILVER SCHEMA ===
+root
+ |-- inspection_id: long (nullable = true)
+ |-- dba_name: string (nullable = true)
+ |-- aka_name: string (nullable = true)
+ |-- license_no: long (nullable = true)
+ |-- facility_type: string (nullable = true)
+ |-- facility_group: string (nullable = true)
+ |-- risk: string (nullable = true)
+ |-- risk_level: string (nullable = true)
+ |-- address: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- state: string (nullable = true)
+ |-- zip: string (nullable = true)
+ |-- latitude: double (nullable = true)
+ |-- longitude: double (nullable = true)
+ |-- inspection_date: date (nullable = true)
+ |-- inspection_year: integer (nullable = true)
+ |-- inspection_type: string (nullable = true)
+ |-- results: string (nullable = true)
+ |-- outcome_category: string (nullable = true)
+ |-- violations: string (nullable = true)
+ |-- violation_count: integer (nullable = true)
+ |-- violation_codes: array (nullable = true)
+ |    |-- element: integer (containsNull = true)
+ |-- dq_flags: array (nullable = true)
+ |    |-- element: string (containsNull = true)
+ |-- _batch_id: string (nullable = true)
+ |-- _ingested_at: timestamp (nullable = true)
+ |-- _silver_at: timestamp (nullable = true)
+
++--------------------+------+
+|outcome_category    |count |
++--------------------+------+
+|Pass                |165858|
+|Fail                |61646 |
+|Pass with Conditions|47353 |
+|Not Completed       |45423 |
++--------------------+------+
+
++-----------------------------+------+
+|facility_group               |count |
++-----------------------------+------+
+|Restaurant                   |217705|
+|Grocery Store                |38608 |
+|School                       |20438 |
+|Daycare / Children's Services|16718 |
+|Other                        |6222  |
+|Unknown                      |5366  |
+|Bakery                       |4624  |
+|Healthcare / Long-term care  |4003  |
+|Mobile Food                  |2656  |
+|Catering                     |2031  |
+|Liquor / Tavern              |1909  |
++-----------------------------+------+
+
++----------+------+
+|risk_level|count |
++----------+------+
+|High      |238664|
+|Medium    |56652 |
+|Low       |24786 |
+|Unknown   |178   |
++----------+------+
+
++-------------+-------------------------+-------+--------------+------------------+---------------+----------------------------------------------------------+--------+
+|inspection_id|dba_name                 |city   |facility_group|results           |violation_count|violation_codes                                           |dq_flags|
++-------------+-------------------------+-------+--------------+------------------+---------------+----------------------------------------------------------+--------+
+|2288856      |BANI'S BEETS             |CHICAGO|Restaurant    |Pass w/ Conditions|15             |[1, 2, 3, 5, 10, 23, 36, 37, 40, 44, 47, 55, 55, 56, 57]  |[]      |
+|2015574      |TACOS MARIO'S LIMITED    |CHICAGO|Restaurant    |No Entry          |0              |[]                                                        |[]      |
+|2288858      |D'S PIZZERIA & RESTAURANT|CHICAGO|Restaurant    |Fail              |9              |[3, 5, 10, 25, 38, 39, 52, 55, 58]                        |[]      |
+|2015575      |FERMIN'S POULTRY INC     |CHICAGO|Other         |Pass w/ Conditions|6              |[3, 5, 10, 49, 53, 55]                                    |[]      |
+|2288868      |TABAQ RESTAURANT         |CHICAGO|Restaurant    |Pass w/ Conditions|15             |[3, 5, 22, 23, 37, 37, 37, 39, 47, 47, 48, 49, 55, 57, 58]|[]      |
++-------------+-------------------------+-------+--------------+------------------+---------------+----------------------------------------------------------+--------+
+
+=== SILVER DELTA HISTORY ===
++-------+-----------------------+---------+
+|version|timestamp              |operation|
++-------+-----------------------+---------+
+|0      |2026-12-24 21:48:59.103|WRITE    |
++-------+-----------------------+---------+
+

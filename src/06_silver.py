@@ -144,6 +144,7 @@ viol = (s.filter("violation_count > 0")
             F.posexplode(parse_items(F.col("violations"))).alias("pos", "item"))
     .select("inspection_id", "inspection_date", "inspection_year",
             (F.col("pos") + 1).alias("violation_seq"),
+            F.when(F.col("inspection_date") < F.lit("2018-07-01").cast("date"), "before_2018_07").otherwise("from_2018_07").alias("code_era"),
             F.regexp_extract("item", r"^\s*(\d+)\.", 1).cast("int").alias("violation_code"),
             empty_to_null(F.trim(F.regexp_extract("item", r"(?s)^\s*\d+\.\s*(.*?)(?:\s+-\s+Comments:|$)", 1)))
                 .alias("violation_title"),

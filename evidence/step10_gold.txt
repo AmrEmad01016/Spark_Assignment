@@ -7,35 +7,55 @@ failed_inspections                    61646
 clean_pass_inspections                165858
 not_completed_inspections             45423
 violations_in_completed               1030132
-with_critical_violation               69333
+with_5plus_violations                 91026
 kpi1_failure_rate_pct                 22.43
 kpi2_clean_pass_rate_pct              60.34
 kpi3_not_completed_rate_pct           14.18
 kpi4_avg_violations_per_inspection    3.75
-kpi5_critical_violation_rate_pct      25.23
-_built_at                             2026-12-24 21:53:32.275431
+kpi5_5plus_violations_rate_pct        33.12
+_built_at                             2026-12-24 22:08:41.232093
 gold_monthly_outcomes: 204 rows
 gold_outcomes_by_risk_facility: 39 rows
-gold_top_violations: 65 rows
+
+completed inspections per code era: {'from_2018_07': 123637, 'before_2018_07': 151220}
+(era, code) pairs: 110 | pairs with more than one distinct title: 0
+gold_top_violations: 110 rows
 gold_zip_summary: 58 rows
 
 silver rows: 320280 | gold monthly total: 320280 | gold risk x facility total: 320280
 
-=== TOP 10 VIOLATION CODES ===
-+--------------+-----------+--------------------+----------------------------+---------------------------+--------------------------------------------------------------------------------------------------------------------+
-|violation_code|occurrences|inspections_affected|pct_of_completed_inspections|pct_of_affected_that_failed|violation_title                                                                                                     |
-+--------------+-----------+--------------------+----------------------------+---------------------------+--------------------------------------------------------------------------------------------------------------------+
-|55            |87262      |58701               |21.36                       |29.1                       |PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN                                                                   |
-|38            |78539      |74014               |26.93                       |38.45                      |VENTILATION: ROOMS AND EQUIPMENT VENTED AS REQUIRED: PLUMBING: INSTALLED AND MAINTAINED                             |
-|34            |71800      |70781               |25.75                       |26.91                      |PLANT FOOD PROPERLY COOKED FOR HOT HOLDING                                                                          |
-|33            |67714      |66858               |24.32                       |28.08                      |PROPER COOLING METHODS USED; ADEQUATE EQUIPMENT FOR TEMPERATURE CONTROL                                             |
-|35            |66005      |64928               |23.62                       |28.17                      |WALLS, CEILINGS, ATTACHED EQUIPMENT CONSTRUCTED PER CODE: GOOD REPAIR, SURFACES CLEAN AND DUST-LESS CLEANING METHODS|
-|32            |55401      |53674               |19.53                       |27.46                      |VARIANCE OBTAINED FOR SPECIALIZED PROCESSING METHODS                                                                |
-|41            |40625      |40407               |14.7                        |32.38                      |WIPING CLOTHS: PROPERLY USED & STORED                                                                               |
-|47            |40152      |31010               |11.28                       |29.82                      |FOOD & NON-FOOD CONTACT SURFACES CLEANABLE, PROPERLY DESIGNED, CONSTRUCTED & USED                                   |
-|36            |36054      |35547               |12.93                       |34.03                      |THERMOMETERS PROVIDED & ACCURATE                                                                                    |
-|49            |31706      |29383               |10.69                       |33.04                      |NON-FOOD/FOOD CONTACT SURFACES CLEAN                                                                                |
-+--------------+-----------+--------------------+----------------------------+---------------------------+--------------------------------------------------------------------------------------------------------------------+
+=== TOP 10 VIOLATION CODES (before_2018_07) ===
++--------------+-----------+--------------------+----------------------------+---------------------------+--------------------------------------------------------------------------------------------------------------------------------------+
+|violation_code|occurrences|inspections_affected|pct_of_completed_inspections|pct_of_affected_that_failed|violation_title                                                                                                                       |
++--------------+-----------+--------------------+----------------------------+---------------------------+--------------------------------------------------------------------------------------------------------------------------------------+
+|34            |71549      |70538               |46.65                       |27.0                       |FLOORS: CONSTRUCTED PER CODE, CLEANED, GOOD REPAIR, COVING INSTALLED, DUST-LESS CLEANING METHODS USED                                 |
+|35            |64551      |63479               |41.98                       |28.13                      |WALLS, CEILINGS, ATTACHED EQUIPMENT CONSTRUCTED PER CODE: GOOD REPAIR, SURFACES CLEAN AND DUST-LESS CLEANING METHODS                  |
+|33            |62676      |61851               |40.9                        |26.2                       |FOOD AND NON-FOOD CONTACT EQUIPMENT UTENSILS CLEAN, FREE OF ABRASIVE DETERGENTS                                                       |
+|32            |54641      |52916               |34.99                       |27.4                       |FOOD AND NON-FOOD CONTACT SURFACES PROPERLY DESIGNED, CONSTRUCTED AND MAINTAINED                                                      |
+|38            |53982      |52831               |34.94                       |28.69                      |VENTILATION: ROOMS AND EQUIPMENT VENTED AS REQUIRED: PLUMBING: INSTALLED AND MAINTAINED                                               |
+|41            |33172      |32974               |21.81                       |32.11                      |PREMISES MAINTAINED FREE OF LITTER, UNNECESSARY ARTICLES, CLEANING  EQUIPMENT PROPERLY STORED                                         |
+|36            |25531      |25461               |16.84                       |30.28                      |LIGHTING: REQUIRED MINIMUM FOOT-CANDLES OF LIGHT PROVIDED, FIXTURES SHIELDED                                                          |
+|18            |16856      |16836               |11.13                       |97.49                      |NO EVIDENCE OF RODENT OR INSECT OUTER OPENINGS PROTECTED/RODENT PROOFED, A WRITTEN LOG SHALL BE MAINTAINED AVAILABLE TO THE INSPECTORS|
+|30            |16236      |16183               |10.7                        |25.99                      |FOOD IN ORIGINAL CONTAINER, PROPERLY LABELED: CUSTOMER ADVISORY POSTED AS NEEDED                                                      |
+|40            |14919      |14908               |9.86                        |31.02                      |REFRIGERATION AND METAL STEM THERMOMETERS PROVIDED AND CONSPICUOUS                                                                    |
++--------------+-----------+--------------------+----------------------------+---------------------------+--------------------------------------------------------------------------------------------------------------------------------------+
+
+
+=== TOP 10 VIOLATION CODES (from_2018_07) ===
++--------------+-----------+--------------------+----------------------------+---------------------------+---------------------------------------------------------------------------------------------+
+|violation_code|occurrences|inspections_affected|pct_of_completed_inspections|pct_of_affected_that_failed|violation_title                                                                              |
++--------------+-----------+--------------------+----------------------------+---------------------------+---------------------------------------------------------------------------------------------+
+|55            |86780      |58401               |47.24                       |29.25                      |PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN                                            |
+|47            |39969      |30869               |24.97                       |29.95                      |FOOD & NON-FOOD CONTACT SURFACES CLEANABLE, PROPERLY DESIGNED, CONSTRUCTED & USED            |
+|49            |31542      |29227               |23.64                       |33.22                      |NON-FOOD/FOOD CONTACT SURFACES CLEAN                                                         |
+|51            |28984      |26757               |21.64                       |31.73                      |PLUMBING INSTALLED; PROPER BACKFLOW DEVICES                                                  |
+|10            |28993      |23118               |18.7                        |46.73                      |ADEQUATE HANDWASHING SINKS PROPERLY SUPPLIED AND ACCESSIBLE                                  |
+|56            |25178      |22066               |17.85                       |31.94                      |ADEQUATE VENTILATION & LIGHTING; DESIGNATED AREAS USED                                       |
+|38            |24120      |20786               |16.81                       |64.0                       |INSECTS, RODENTS, & ANIMALS NOT PRESENT                                                      |
+|58            |20654      |20650               |16.7                        |28.86                      |ALLERGEN TRAINING AS REQUIRED                                                                |
+|5             |19348      |19344               |15.65                       |34.39                      |PROCEDURES FOR RESPONDING TO VOMITING AND DIARRHEAL EVENTS                                   |
+|3             |18544      |18541               |15.0                        |35.29                      |MANAGEMENT, FOOD EMPLOYEE AND CONDITIONAL EMPLOYEE; KNOWLEDGE, RESPONSIBILITIES AND REPORTING|
++--------------+-----------+--------------------+----------------------------+---------------------------+---------------------------------------------------------------------------------------------+
 
 === FAILURE RATE BY RISK LEVEL ===
 +----------+---------+----------------+

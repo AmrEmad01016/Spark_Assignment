@@ -1,0 +1,89 @@
+gold_kpi_overall: 1 rows
+
+=== OVERALL KPIs ===
+total_inspections                     320280
+completed_inspections                 274857
+failed_inspections                    61646
+clean_pass_inspections                165858
+not_completed_inspections             45423
+violations_in_completed               1030132
+with_critical_violation               69333
+kpi1_failure_rate_pct                 22.43
+kpi2_clean_pass_rate_pct              60.34
+kpi3_not_completed_rate_pct           14.18
+kpi4_avg_violations_per_inspection    3.75
+kpi5_critical_violation_rate_pct      25.23
+_built_at                             2026-12-24 21:53:32.275431
+gold_monthly_outcomes: 204 rows
+gold_outcomes_by_risk_facility: 39 rows
+gold_top_violations: 65 rows
+gold_zip_summary: 58 rows
+
+silver rows: 320280 | gold monthly total: 320280 | gold risk x facility total: 320280
+
+=== TOP 10 VIOLATION CODES ===
++--------------+-----------+--------------------+----------------------------+---------------------------+--------------------------------------------------------------------------------------------------------------------+
+|violation_code|occurrences|inspections_affected|pct_of_completed_inspections|pct_of_affected_that_failed|violation_title                                                                                                     |
++--------------+-----------+--------------------+----------------------------+---------------------------+--------------------------------------------------------------------------------------------------------------------+
+|55            |87262      |58701               |21.36                       |29.1                       |PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN                                                                   |
+|38            |78539      |74014               |26.93                       |38.45                      |VENTILATION: ROOMS AND EQUIPMENT VENTED AS REQUIRED: PLUMBING: INSTALLED AND MAINTAINED                             |
+|34            |71800      |70781               |25.75                       |26.91                      |PLANT FOOD PROPERLY COOKED FOR HOT HOLDING                                                                          |
+|33            |67714      |66858               |24.32                       |28.08                      |PROPER COOLING METHODS USED; ADEQUATE EQUIPMENT FOR TEMPERATURE CONTROL                                             |
+|35            |66005      |64928               |23.62                       |28.17                      |WALLS, CEILINGS, ATTACHED EQUIPMENT CONSTRUCTED PER CODE: GOOD REPAIR, SURFACES CLEAN AND DUST-LESS CLEANING METHODS|
+|32            |55401      |53674               |19.53                       |27.46                      |VARIANCE OBTAINED FOR SPECIALIZED PROCESSING METHODS                                                                |
+|41            |40625      |40407               |14.7                        |32.38                      |WIPING CLOTHS: PROPERLY USED & STORED                                                                               |
+|47            |40152      |31010               |11.28                       |29.82                      |FOOD & NON-FOOD CONTACT SURFACES CLEANABLE, PROPERLY DESIGNED, CONSTRUCTED & USED                                   |
+|36            |36054      |35547               |12.93                       |34.03                      |THERMOMETERS PROVIDED & ACCURATE                                                                                    |
+|49            |31706      |29383               |10.69                       |33.04                      |NON-FOOD/FOOD CONTACT SURFACES CLEAN                                                                                |
++--------------+-----------+--------------------+----------------------------+---------------------------+--------------------------------------------------------------------------------------------------------------------+
+
+=== FAILURE RATE BY RISK LEVEL ===
++----------+---------+----------------+
+|risk_level|completed|failure_rate_pct|
++----------+---------+----------------+
+|High      |209153   |21.84           |
+|Low       |17842    |29.0            |
+|Medium    |47820    |22.51           |
+|Unknown   |42       |64.29           |
++----------+---------+----------------+
+
+=== FAILURE RATE BY FACILITY GROUP ===
++-----------------------------+---------+----------------+
+|facility_group               |completed|failure_rate_pct|
++-----------------------------+---------+----------------+
+|Restaurant                   |186997   |21.71           |
+|Grocery Store                |33367    |26.1            |
+|School                       |19791    |22.26           |
+|Daycare / Children's Services|15252    |19.77           |
+|Other                        |5341     |23.67           |
+|Bakery                       |3973     |24.57           |
+|Healthcare / Long-term care  |3794     |19.98           |
+|Mobile Food                  |2380     |27.31           |
+|Catering                     |1609     |18.65           |
+|Liquor / Tavern              |1608     |36.38           |
+|Unknown                      |745      |52.89           |
++-----------------------------+---------+----------------+
+
+=== FAILURE RATE BY YEAR ===
++---------------+---------+----------------+
+|inspection_year|completed|failure_rate_pct|
++---------------+---------+----------------+
+|2010           |17382    |25.91           |
+|2011           |17584    |24.77           |
+|2012           |16018    |22.74           |
+|2013           |17068    |19.62           |
+|2014           |18621    |19.97           |
+|2015           |17892    |20.16           |
+|2016           |19860    |21.64           |
+|2017           |18499    |22.28           |
+|2018           |14849    |22.34           |
+|2019           |16121    |22.41           |
+|2020           |12600    |23.29           |
+|2021           |13139    |23.1            |
+|2022           |14286    |24.88           |
+|2023           |15413    |24.88           |
+|2024           |15995    |21.76           |
+|2025           |16060    |21.11           |
+|2026           |13470    |21.46           |
++---------------+---------+----------------+
+
