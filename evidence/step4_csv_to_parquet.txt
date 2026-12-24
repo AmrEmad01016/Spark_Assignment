@@ -1,0 +1,92 @@
+=== Explicit schema ===
+root
+ |-- inspection_id: long (nullable = true)
+ |-- dba_name: string (nullable = true)
+ |-- aka_name: string (nullable = true)
+ |-- license_no: long (nullable = true)
+ |-- facility_type: string (nullable = true)
+ |-- risk: string (nullable = true)
+ |-- address: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- state: string (nullable = true)
+ |-- zip: string (nullable = true)
+ |-- inspection_date: date (nullable = true)
+ |-- inspection_type: string (nullable = true)
+ |-- results: string (nullable = true)
+ |-- violations: string (nullable = true)
+ |-- latitude: double (nullable = true)
+ |-- longitude: double (nullable = true)
+ |-- location: string (nullable = true)
+
+[TIMING] row count + null counts (CSV, explicit schema): 4.6 s
+rows: 320280
+=== Null counts per column ===
+inspection_id              0
+dba_name                   0
+aka_name               2,424
+license_no                19
+facility_type          5,366
+risk                      88
+address                    0
+city                     180
+state                     76
+zip                       42
+inspection_date            0
+inspection_type            1
+results                    0
+violations            90,612
+latitude               1,070
+longitude              1,070
+location               1,070
+=== Typed columns: nulls after parsing vs nulls in the raw text ===
+inspection_id      text=       0  typed=       0  OK
+license_no         text=      19  typed=      19  OK
+inspection_date    text=       0  typed=       0  OK
+latitude           text=   1,070  typed=   1,070  OK
+longitude          text=   1,070  typed=   1,070  OK
+[TIMING] write Parquet (snappy, partitioned by inspection_year): 9.5 s
+=== Parquet schema ===
+root
+ |-- inspection_id: long (nullable = true)
+ |-- dba_name: string (nullable = true)
+ |-- aka_name: string (nullable = true)
+ |-- license_no: long (nullable = true)
+ |-- facility_type: string (nullable = true)
+ |-- risk: string (nullable = true)
+ |-- address: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- state: string (nullable = true)
+ |-- zip: string (nullable = true)
+ |-- inspection_date: date (nullable = true)
+ |-- inspection_type: string (nullable = true)
+ |-- results: string (nullable = true)
+ |-- violations: string (nullable = true)
+ |-- latitude: double (nullable = true)
+ |-- longitude: double (nullable = true)
+ |-- location: string (nullable = true)
+ |-- inspection_year: integer (nullable = true)
+
+parquet rows: 320280
+=== Rows per inspection_year partition ===
++---------------+-----+
+|inspection_year|count|
++---------------+-----+
+|2010           |18068|
+|2011           |18747|
+|2012           |18866|
+|2013           |20947|
+|2014           |21540|
+|2015           |20911|
+|2016           |22818|
+|2017           |21587|
+|2018           |17191|
+|2019           |19052|
+|2020           |15123|
+|2021           |15868|
+|2022           |16936|
+|2023           |18261|
+|2024           |19228|
+|2025           |19205|
+|2026           |15932|
++---------------+-----+
+

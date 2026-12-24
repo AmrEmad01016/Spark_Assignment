@@ -1,0 +1,2 @@
+﻿341.9 M  1.0 G    /lakehouse/raw
+109.3 M  328.0 M  /lakehouse/parquet/inspections

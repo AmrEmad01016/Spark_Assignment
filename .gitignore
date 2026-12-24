@@ -1,0 +1,8 @@
+data/
+*.csv
+*.parquet
+spark-warehouse/
+metastore_db/
+derby.log
+.ivy2/
+__pycache__/
