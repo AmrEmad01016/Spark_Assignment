@@ -86,3 +86,27 @@ def timed(label):
     t0 = time.time()
     yield
     log(f"[TIMING] {label}: {time.time() - t0:.1f} s")
+
+
+def log_plan(df, title):
+    """Log df.explain("formatted") for the report."""
+    import io
+    import contextlib
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        df.explain("formatted")
+    log(f"=== PLAN: {title} ===")
+    log(buf.getvalue())
+
+
+def benchmark(label, build_df, runs=3):
+    """Run build_df().collect() several times; log each run and the median."""
+    times, rows = [], None
+    for _ in range(runs):
+        t0 = time.time()
+        rows = build_df().collect()
+        times.append(time.time() - t0)
+    median = sorted(times)[len(times) // 2]
+    log(f"[BENCH] {label}: runs=" + ", ".join(f"{t:.1f}s" for t in times)
+        + f" | median={median:.1f}s")
+    return times, rows
