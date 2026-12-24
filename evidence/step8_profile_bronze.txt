@@ -1,0 +1,168 @@
+total rows: 320280
+
+=== 1. DUPLICATES ===
+inspection_ids that appear more than once: 0
++-------------+-----+
+|inspection_id|count|
++-------------+-----+
++-------------+-----+
+
+rows left after removing exact duplicate rows: 320280
+
+=== 2. CITY / STATE ===
+city distinct raw: 97 | distinct after upper+trim: 92
++-----------------+------+
+|city             |count |
++-----------------+------+
+|CHICAGO          |318958|
+|Chicago          |546   |
+|NULL             |180   |
+|chicago          |175   |
+|CCHICAGO         |62    |
+|SCHAUMBURG       |30    |
+|EVANSTON         |28    |
+|CHicago          |22    |
+|MAYWOOD          |15    |
+|ELK GROVE VILLAGE|13    |
+|OAK PARK         |12    |
+|CHICAGOCHICAGO   |12    |
++-----------------+------+
+only showing top 12 rows
+
++-----+------+
+|state|count |
++-----+------+
+|IL   |320179|
+|NULL |76    |
+|IN   |13    |
+|CA   |6     |
+|WI   |3     |
+|NY   |1     |
+|DC   |1     |
+|CO   |1     |
++-----+------+
+
+
+=== 3. ZIP AND COORDINATES ===
+zip values that are not 5 digits: 0
++---+-----+
+|zip|count|
++---+-----+
++---+-----+
+
+coordinates outside the Chicago area box: 0
++-------------+----+--------+---------+
+|inspection_id|city|latitude|longitude|
++-------------+----+--------+---------+
++-------------+----+--------+---------+
+
+
+=== 4. WHITESPACE AND CASE ===
+dba_name: values with leading/trailing spaces = 0
+aka_name: values with leading/trailing spaces = 0
+address: values with leading/trailing spaces = 246014
+facility_type: values with leading/trailing spaces = 0
+facility_type distinct raw: 530 | distinct after lower+trim: 476
++-------------------------------+------+
+|facility_type                  |count |
++-------------------------------+------+
+|Restaurant                     |217444|
+|Grocery Store                  |38251 |
+|School                         |19912 |
+|Children's Services Facility   |8095  |
+|NULL                           |5366  |
+|Bakery                         |4601  |
+|Daycare Above and Under 2 Years|4197  |
+|Daycare (2 - 6 Years)          |3273  |
+|Long Term Care                 |2482  |
+|Catering                       |1985  |
+|Liquor                         |1394  |
+|Mobile Food Preparer           |1338  |
+|Hospital                       |1005  |
+|Mobile Food Dispenser          |969   |
+|Golden Diner                   |902   |
++-------------------------------+------+
+only showing top 15 rows
+
++------------------------+------+
+|inspection_type         |count |
++------------------------+------+
+|Canvass                 |164987|
+|License                 |42972 |
+|Canvass Re-Inspection   |35680 |
+|Complaint               |30522 |
+|License Re-Inspection   |12967 |
+|Complaint Re-Inspection |12851 |
+|Short Form Complaint    |9460  |
+|Non-Inspection          |5926  |
+|Suspected Food Poisoning|1031  |
+|Consultation            |679   |
+|License-Task Force      |604   |
+|Tag Removal             |603   |
++------------------------+------+
+only showing top 12 rows
+
+
+=== 5. VIOLATIONS TEXT ===
+rows with violations text: 229668
+violations text NOT starting with a number: 0
++-------------------------+-----+
+|violations_per_inspection|count|
++-------------------------+-----+
+|1                        |31509|
+|2                        |37426|
+|3                        |37168|
+|4                        |32073|
+|5                        |25186|
+|6                        |18967|
+|7                        |13584|
+|8                        |9845 |
+|9                        |6915 |
+|10                       |4833 |
+|11                       |3440 |
+|12                       |2489 |
+|13                       |1675 |
+|14                       |1246 |
+|15                       |914  |
+|16                       |625  |
+|17                       |491  |
+|18                       |377  |
+|19                       |269  |
+|20                       |193  |
+|21                       |146  |
+|22                       |85   |
+|23                       |73   |
+|24                       |39   |
+|25                       |24   |
+|26                       |23   |
+|27                       |20   |
+|28                       |10   |
+|29                       |9    |
+|30                       |6    |
+|31                       |1    |
+|33                       |3    |
+|34                       |2    |
+|35                       |1    |
+|40                       |1    |
++-------------------------+-----+
+
+
+=== 6. RESULTS vs VIOLATIONS ===
++--------------------+-----------------+------+
+|results             |no_violation_text|count |
++--------------------+-----------------+------+
+|Business Not Located|true             |96    |
+|Fail                |false            |57971 |
+|Fail                |true             |3675  |
+|No Entry            |false            |787   |
+|No Entry            |true             |13698 |
+|Not Ready           |false            |84    |
+|Not Ready           |true             |4617  |
+|Out of Business     |false            |45    |
+|Out of Business     |true             |26096 |
+|Pass                |false            |124390|
+|Pass                |true             |41468 |
+|Pass w/ Conditions  |false            |46391 |
+|Pass w/ Conditions  |true             |962   |
++--------------------+-----------------+------+
+
