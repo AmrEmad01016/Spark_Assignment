@@ -1,0 +1,2 @@
+﻿-rw-r--r--   3 spark supergroup      35872 2026-12-24 21:33 /lakehouse/bronze/inspections/_delta_log/00000000000000000000.json
+drwxr-xr-x   - spark supergroup          0 2026-12-24 21:33 /lakehouse/bronze/inspections/_delta_log/_commits

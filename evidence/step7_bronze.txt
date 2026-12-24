@@ -1,0 +1,45 @@
+[TIMING] write Bronze Delta: 12.3 s
+=== Bronze schema ===
+root
+ |-- inspection_id: long (nullable = true)
+ |-- dba_name: string (nullable = true)
+ |-- aka_name: string (nullable = true)
+ |-- license_no: long (nullable = true)
+ |-- facility_type: string (nullable = true)
+ |-- risk: string (nullable = true)
+ |-- address: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- state: string (nullable = true)
+ |-- zip: string (nullable = true)
+ |-- inspection_date: date (nullable = true)
+ |-- inspection_type: string (nullable = true)
+ |-- results: string (nullable = true)
+ |-- violations: string (nullable = true)
+ |-- latitude: double (nullable = true)
+ |-- longitude: double (nullable = true)
+ |-- location: string (nullable = true)
+ |-- inspection_year: integer (nullable = true)
+ |-- _ingested_at: timestamp (nullable = true)
+ |-- _source_file: string (nullable = true)
+ |-- _batch_id: string (nullable = true)
+
+bronze rows: 320280
+=== Delta history ===
++-------+-----------------------+---------+-------------------------------------------------------+
+|version|timestamp              |operation|operationParameters                                    |
++-------+-----------------------+---------+-------------------------------------------------------+
+|0      |2026-12-24 21:33:41.426|WRITE    |{mode -> Overwrite, partitionBy -> ["inspection_year"]}|
++-------+-----------------------+---------+-------------------------------------------------------+
+
+=== Sample rows ===
++-------------+------------------------------+------------------+---------------+--------------------------+---------+
+|inspection_id|dba_name                      |results           |inspection_year|_ingested_at              |_batch_id|
++-------------+------------------------------+------------------+---------------+--------------------------+---------+
+|1327008      |ALHOBATI FOOD MART INC.       |Pass              |2013           |2026-12-24 21:33:31.621719|full_load|
+|1395222      |Walgreens # 07630             |Pass w/ Conditions|2013           |2026-12-24 21:33:31.621719|full_load|
+|1166277      |Dunkin Donuts                 |Pass              |2013           |2026-12-24 21:33:31.621719|full_load|
+|1326747      |WEST AUSTIN DEVELOPMENT CENTER|Pass              |2013           |2026-12-24 21:33:31.621719|full_load|
+|1327014      |WASABI CAFE                   |Pass              |2013           |2026-12-24 21:33:31.621719|full_load|
++-------------+------------------------------+------------------+---------------+--------------------------+---------+
+only showing top 5 rows
+
