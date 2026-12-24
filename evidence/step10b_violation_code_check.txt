@@ -1,0 +1,27 @@
+codes in total: 65 | codes with more than one distinct title: 45
+
+=== Titles (n >= 100) for codes 32, 33, 34, 38, 55 ===
++--------------+-----------------------------------------------------------------------------------------------------+-----+----------+----------+
+|violation_code|violation_title                                                                                      |n    |first_seen|last_seen |
++--------------+-----------------------------------------------------------------------------------------------------+-----+----------+----------+
+|32            |FOOD AND NON-FOOD CONTACT SURFACES PROPERLY DESIGNED, CONSTRUCTED AND MAINTAINED                     |54851|2010-01-04|2018-06-29|
+|32            |VARIANCE OBTAINED FOR SPECIALIZED PROCESSING METHODS                                                 |550  |2018-07-05|2026-12-10|
+|33            |FOOD AND NON-FOOD CONTACT EQUIPMENT UTENSILS CLEAN, FREE OF ABRASIVE DETERGENTS                      |62915|2010-01-04|2018-06-29|
+|33            |PROPER COOLING METHODS USED; ADEQUATE EQUIPMENT FOR TEMPERATURE CONTROL                              |4799 |2018-07-03|2026-12-21|
+|34            |FLOORS: CONSTRUCTED PER CODE, CLEANED, GOOD REPAIR, COVING INSTALLED, DUST-LESS CLEANING METHODS USED|71794|2010-01-04|2018-06-29|
+|38            |VENTILATION: ROOMS AND EQUIPMENT VENTED AS REQUIRED: PLUMBING: INSTALLED AND MAINTAINED              |54197|2010-01-04|2018-06-29|
+|38            |INSECTS, RODENTS, & ANIMALS NOT PRESENT                                                              |24342|2018-07-03|2026-12-22|
+|55            |PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN                                                    |87262|2018-07-03|2026-12-22|
++--------------+-----------------------------------------------------------------------------------------------------+-----+----------+----------+
+
+
+=== Violations per month around the suspected change (code 34) ===
++-------+---+---------------+
+|month  |n  |distinct_titles|
++-------+---+---------------+
+|2018-03|571|1              |
+|2018-04|637|1              |
+|2018-05|599|1              |
+|2018-06|586|1              |
++-------+---+---------------+
+
