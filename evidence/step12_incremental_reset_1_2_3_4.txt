@@ -1,0 +1,57 @@
+reset: deleted hdfs://namenode:9000/lakehouse/inc
+
+##### BATCH 1: inspection_date 2010-01-01 .. 2019-12-31 (initial load) #####
+  source rows in batch: 199,727
+  bronze                 version 0   WRITE rows=199727
+  quarantine             version 0   WRITE rows=0
+  silver                 version 0   WRITE rows=199727
+  silver_violations      version 0   WRITE rows=648405
+  gold_monthly_outcomes  version 0   WRITE rows=120
+[TIMING] batch 1 total: 50.3 s
+  after batch 1: bronze 199,727 | silver 199,727 | distinct silver ids 199,727 | duplicates 0
+
+##### BATCH 2: inspection_date 2020-01-01 .. 2022-12-31 (incremental) #####
+  source rows in batch: 47,927
+  bronze                 version 1   MERGE inserted=47927 updated=0
+  quarantine             version 0   WRITE rows=0
+  silver                 version 1   MERGE inserted=47927 updated=0
+  silver_violations      version 1   WRITE rows=164127
+  gold_monthly_outcomes  version 1   WRITE rows=36
+[TIMING] batch 2 total: 24.8 s
+  after batch 2: bronze 247,654 | silver 247,654 | distinct silver ids 247,654 | duplicates 0
+
+##### BATCH 3: inspection_date 2023-01-01 .. 2025-12-31 (incremental) #####
+  source rows in batch: 56,694
+  bronze                 version 2   MERGE inserted=56694 updated=0
+  quarantine             version 0   WRITE rows=0
+  silver                 version 2   MERGE inserted=56694 updated=0
+  silver_violations      version 2   WRITE rows=177611
+  gold_monthly_outcomes  version 2   WRITE rows=36
+[TIMING] batch 3 total: 20.1 s
+  after batch 3: bronze 304,348 | silver 304,348 | distinct silver ids 304,348 | duplicates 0
+
+##### BATCH 4: inspection_date 2026-01-01 .. 2026-12-31 (incremental) #####
+  source rows in batch: 15,932
+  bronze                 version 3   MERGE inserted=15932 updated=0
+  quarantine             version 0   WRITE rows=0
+  silver                 version 3   MERGE inserted=15932 updated=0
+  silver_violations      version 3   WRITE rows=45183
+  gold_monthly_outcomes  version 3   WRITE rows=12
+[TIMING] batch 4 total: 15.1 s
+  after batch 4: bronze 320,280 | silver 320,280 | distinct silver ids 320,280 | duplicates 0
+
+=== SILVER ROWS BY BATCH ===
++---------+------+
+|_batch_id|count |
++---------+------+
+|batch_1  |199727|
+|batch_2  |47927 |
+|batch_3  |56694 |
+|batch_4  |15932 |
++---------+------+
+
+##### VALIDATION AGAINST THE FULL-LOAD TABLES #####
+incremental silver rows 320,280 | full-load silver rows 320,280
+rows only in full-load silver: 0 | only in incremental silver: 0 | identical: True
+gold monthly rows only in full-load: 0 | only in incremental: 0 | identical: True
+violations rows: incremental 1,035,326 | full-load 1,035,326 | equal: True

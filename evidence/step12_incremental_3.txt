@@ -1,0 +1,26 @@
+
+##### BATCH 3: inspection_date 2023-01-01 .. 2025-12-31 (incremental) #####
+  source rows in batch: 56,694
+  bronze                 version 4   MERGE inserted=0 updated=56694
+  quarantine             version 0   WRITE rows=0
+  silver                 version 4   MERGE inserted=0 updated=56694
+  silver_violations      version 4   WRITE rows=177611
+  gold_monthly_outcomes  version 4   WRITE rows=36
+[TIMING] batch 3 total: 44.2 s
+  after batch 3: bronze 320,280 | silver 320,280 | distinct silver ids 320,280 | duplicates 0
+
+=== SILVER ROWS BY BATCH ===
++---------+------+
+|_batch_id|count |
++---------+------+
+|batch_1  |199727|
+|batch_2  |47927 |
+|batch_3  |56694 |
+|batch_4  |15932 |
++---------+------+
+
+##### VALIDATION AGAINST THE FULL-LOAD TABLES #####
+incremental silver rows 320,280 | full-load silver rows 320,280
+rows only in full-load silver: 0 | only in incremental silver: 0 | identical: True
+gold monthly rows only in full-load: 0 | only in incremental: 0 | identical: True
+violations rows: incremental 1,035,326 | full-load 1,035,326 | equal: True
