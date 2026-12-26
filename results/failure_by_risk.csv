@@ -1,0 +1,5 @@
+risk_level,completed,failure_rate_pct,overall_failure_pct
+High,209153,21.84,22.43
+Low,17842,29.0,22.43
+Medium,47820,22.51,22.43
+Unknown,42,64.29,22.43

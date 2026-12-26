@@ -6,3 +6,7 @@ metastore_db/
 derby.log
 .ivy2/
 __pycache__/
+
+.venv/
+
+!results/*.csv

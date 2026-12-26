@@ -1,0 +1,105 @@
+overall failure rate among completed inspections (%): 22.43
+
+=== FINDING 1a: failure rate by facility group ===
++-----------------------------+---------+----------------+-------------------+
+|facility_group               |completed|failure_rate_pct|overall_failure_pct|
++-----------------------------+---------+----------------+-------------------+
+|Unknown                      |745      |52.89           |22.43              |
+|Liquor / Tavern              |1608     |36.38           |22.43              |
+|Mobile Food                  |2380     |27.31           |22.43              |
+|Grocery Store                |33367    |26.1            |22.43              |
+|Bakery                       |3973     |24.57           |22.43              |
+|Other                        |5341     |23.67           |22.43              |
+|School                       |19791    |22.26           |22.43              |
+|Restaurant                   |186997   |21.71           |22.43              |
+|Healthcare / Long-term care  |3794     |19.98           |22.43              |
+|Daycare / Children's Services|15252    |19.77           |22.43              |
+|Catering                     |1609     |18.65           |22.43              |
++-----------------------------+---------+----------------+-------------------+
+
+exported results/failure_by_facility.csv (11 rows)
+=== FINDING 1b: failure rate by risk level ===
++----------+---------+----------------+-------------------+
+|risk_level|completed|failure_rate_pct|overall_failure_pct|
++----------+---------+----------------+-------------------+
+|High      |209153   |21.84           |22.43              |
+|Low       |17842    |29.0            |22.43              |
+|Medium    |47820    |22.51           |22.43              |
+|Unknown   |42       |64.29           |22.43              |
++----------+---------+----------------+-------------------+
+
+exported results/failure_by_risk.csv (4 rows)
+=== FINDING 2: failure rate by year ===
++---------------+---------+----------------+-------------------+
+|inspection_year|completed|failure_rate_pct|overall_failure_pct|
++---------------+---------+----------------+-------------------+
+|2010           |17382    |25.91           |22.43              |
+|2011           |17584    |24.77           |22.43              |
+|2012           |16018    |22.74           |22.43              |
+|2013           |17068    |19.62           |22.43              |
+|2014           |18621    |19.97           |22.43              |
+|2015           |17892    |20.16           |22.43              |
+|2016           |19860    |21.64           |22.43              |
+|2017           |18499    |22.28           |22.43              |
+|2018           |14849    |22.34           |22.43              |
+|2019           |16121    |22.41           |22.43              |
+|2020           |12600    |23.29           |22.43              |
+|2021           |13139    |23.1            |22.43              |
+|2022           |14286    |24.88           |22.43              |
+|2023           |15413    |24.88           |22.43              |
+|2024           |15995    |21.76           |22.43              |
+|2025           |16060    |21.11           |22.43              |
+|2026           |13470    |21.46           |22.43              |
++---------------+---------+----------------+-------------------+
+
+exported results/failure_by_year.csv (17 rows)
+=== FINDING 3: violations most associated with failed inspections (per code era) ===
++--------------+--------------+--------------------------------------------------------------------------------------------------------------------------------------+--------------------+---------------------------+-------------------+
+|code_era      |violation_code|violation_title                                                                                                                       |inspections_affected|pct_of_affected_that_failed|overall_failure_pct|
++--------------+--------------+--------------------------------------------------------------------------------------------------------------------------------------+--------------------+---------------------------+-------------------+
+|before_2018_07|18            |NO EVIDENCE OF RODENT OR INSECT OUTER OPENINGS PROTECTED/RODENT PROOFED, A WRITTEN LOG SHALL BE MAINTAINED AVAILABLE TO THE INSPECTORS|16836               |97.49                      |22.43              |
+|before_2018_07|24            |DISH WASHING FACILITIES: PROPERLY DESIGNED, CONSTRUCTED, MAINTAINED, INSTALLED, LOCATED AND OPERATED                                  |3211                |93.21                      |22.43              |
+|before_2018_07|26            |ADEQUATE NUMBER, CONVENIENT, ACCESSIBLE, PROPERLY DESIGNED AND INSTALLED                                                              |1429                |93.07                      |22.43              |
+|before_2018_07|22            |DISH MACHINES: PROVIDED WITH ACCURATE THERMOMETERS, CHEMICAL TEST KITS AND SUITABLE GAUGE COCK                                        |1129                |92.03                      |22.43              |
+|before_2018_07|29            |PREVIOUS MINOR VIOLATION(S) CORRECTED 7-42-090                                                                                        |6047                |91.7                       |22.43              |
+|before_2018_07|19            |OUTSIDE GARBAGE WASTE GREASE AND STORAGE AREA; CLEAN, RODENT PROOF, ALL CONTAINERS COVERED                                            |4246                |91.5                       |22.43              |
+|before_2018_07|9             |WATER SOURCE: SAFE, HOT & COLD UNDER CITY PRESSURE                                                                                    |1644                |81.57                      |22.43              |
+|before_2018_07|11            |ADEQUATE NUMBER, CONVENIENT, ACCESSIBLE, DESIGNED, AND MAINTAINED                                                                     |3580                |79.41                      |22.43              |
+|from_2018_07  |59            |PREVIOUS PRIORITY FOUNDATION VIOLATION CORRECTED                                                                                      |1880                |89.47                      |22.43              |
+|from_2018_07  |50            |HOT & COLD WATER AVAILABLE; ADEQUATE PRESSURE                                                                                         |1512                |79.76                      |22.43              |
+|from_2018_07  |60            |PREVIOUS CORE VIOLATION CORRECTED                                                                                                     |6655                |76.03                      |22.43              |
+|from_2018_07  |48            |WAREWASHING FACILITIES: INSTALLED, MAINTAINED & USED; TEST STRIPS                                                                     |8446                |67.39                      |22.43              |
+|from_2018_07  |38            |INSECTS, RODENTS, & ANIMALS NOT PRESENT                                                                                               |20786               |64.0                       |22.43              |
+|from_2018_07  |54            |GARBAGE & REFUSE PROPERLY DISPOSED; FACILITIES MAINTAINED                                                                             |6166                |61.76                      |22.43              |
+|from_2018_07  |52            |SEWAGE & WASTE WATER PROPERLY DISPOSED                                                                                                |2368                |57.05                      |22.43              |
+|from_2018_07  |33            |PROPER COOLING METHODS USED; ADEQUATE EQUIPMENT FOR TEMPERATURE CONTROL                                                               |4757                |54.03                      |22.43              |
++--------------+--------------+--------------------------------------------------------------------------------------------------------------------------------------+--------------------+---------------------------+-------------------+
+
+exported results/violations_failure_link.csv (16 rows)
+=== FINDING 4: zip codes with the highest and lowest failure rates ===
++-------+-----+---------+----+----------------+
+|group  |zip  |completed|fail|failure_rate_pct|
++-------+-----+---------+----+----------------+
+|highest|60619|5391     |1601|29.7            |
+|highest|60628|4910     |1392|28.35           |
+|highest|60620|5221     |1474|28.23           |
+|highest|60651|3835     |1081|28.19           |
+|highest|60636|3117     |869 |27.88           |
+|highest|60621|2362     |653 |27.65           |
+|highest|60644|3304     |897 |27.15           |
+|highest|60624|2882     |780 |27.06           |
+|highest|60639|7260     |1929|26.57           |
+|highest|60623|6394     |1687|26.38           |
+|lowest |60655|1223     |213 |17.42           |
+|lowest |60611|9022     |1561|17.3            |
+|lowest |60603|2600     |449 |17.27           |
+|lowest |60652|2421     |412 |17.02           |
+|lowest |60661|3666     |613 |16.72           |
+|lowest |60604|1682     |260 |15.46           |
+|lowest |60601|4655     |701 |15.06           |
+|lowest |60638|3806     |555 |14.58           |
+|lowest |60606|4293     |608 |14.16           |
+|lowest |60666|3893     |487 |12.51           |
++-------+-----+---------+----+----------------+
+
+exported results/zip_extremes.csv (20 rows)
