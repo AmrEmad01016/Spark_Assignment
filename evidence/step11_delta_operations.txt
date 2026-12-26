@@ -1,0 +1,80 @@
+=== A. CREATE (initial load: 2026 inspections before 2026-10-01) ===
+version 0: 13,094 rows
+
+=== B. APPEND (2026 inspections from 2026-10-01 onwards) ===
+appended 2,838 rows; version 1: 15,932 rows (= 13,094 + 2,838: True)
+
+=== C. CHECK CONSTRAINTS ===
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|properties                                                                                                                                                                                                                              |
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|{delta.constraints.valid_results -> results IN ( 'Pass' , 'Pass w/ Conditions' , 'Fail' , 'Out of Business' , 'No Entry' , 'Not Ready' , 'Business Not Located' ), delta.constraints.valid_date -> inspection_date >= DATE '2010-01-01'}|
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+Appending a row with results = 'Unknown' ...
+REJECTED as expected: Py4JJavaError
+An error occurred while calling o98.save.
+: org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_results (results IN ('Pass', 'Pass w/ Conditions', 'Fail', 'Out of Business', 'No Entry', 'Not Ready', 'Business Not Located')) violated by row with values:
+ - results : Unknown
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getConstraintViolationWithValuesException(InvariantViolationException.scala:75)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:101)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(I
+rows after the rejected append: 15,932 (unchanged: True)
+
+=== D. MERGE (upsert) ===
+merge source: 100 corrections for existing rows + 100 new rows
+MERGE metrics: updated=100 inserted=100 copied=12994
+rows: 15,932 -> 16,032 (+100); null facility_type: 147 -> 48
+
+=== E. TIME TRAVEL ===
+version  0 WRITE            rows = 13,094
+version  1 WRITE            rows = 15,932
+version  2 ADD CONSTRAINT   rows = 15,932
+version  3 ADD CONSTRAINT   rows = 15,932
+version  4 MERGE            rows = 16,032
+record 2629493 BEFORE the merge (version 3):
++-------------+-------------+-------------+--------------+
+|inspection_id|dba_name     |facility_type|facility_group|
++-------------+-------------+-------------+--------------+
+|2629493      |JERK TACO MAN|NULL         |Unknown       |
++-------------+-------------+-------------+--------------+
+
+record 2629493 AFTER the merge (version 4):
++-------------+-------------+-------------+--------------+
+|inspection_id|dba_name     |facility_type|facility_group|
++-------------+-------------+-------------+--------------+
+|2629493      |JERK TACO MAN|Restaurant   |Restaurant    |
++-------------+-------------+-------------+--------------+
+
+timestampAsOf 2026-12-25 09:21:50.731 (the APPEND commit) -> 15,932 rows (equals version 1: True)
+
+=== F. SCHEMA EVOLUTION ===
+Appending rows with a NEW column (data_source) without mergeSchema ...
+REJECTED as expected: AnalysisException
+[_LEGACY_ERROR_TEMP_DELTA_0007] A schema mismatch detected when writing to the Delta table (Table ID: f7dc6c02-4360-4b10-a6c1-925755eb0cbd).
+To enable schema migration using DataFrameWriter or DataStreamWriter, please set:
+'.option("mergeSchema", "true")'.
+For other operations, set the session configuration
+spark.databricks.delta.schema.autoMerge.enabled to "true". See the documentation
+specific t
+columns added by schema evolution: ['data_source']
+rows: 16,082 | with data_source: 50 | old rows (data_source is null): 16,032
+
+=== G. TABLE HISTORY ===
++-------+-----------------------+--------------+-------------+-------------+--------+---------+---------+
+|version|timestamp              |operation     |mode         |constraint   |out_rows|merge_ins|merge_upd|
++-------+-----------------------+--------------+-------------+-------------+--------+---------+---------+
+|0      |2026-12-25 09:21:44.363|WRITE         |ErrorIfExists|NULL         |13094   |NULL     |NULL     |
+|1      |2026-12-25 09:21:50.731|WRITE         |Append       |NULL         |2838    |NULL     |NULL     |
+|2      |2026-12-25 09:21:55.614|ADD CONSTRAINT|NULL         |valid_results|NULL    |NULL     |NULL     |
+|3      |2026-12-25 09:21:58.685|ADD CONSTRAINT|NULL         |valid_date   |NULL    |NULL     |NULL     |
+|4      |2026-12-25 09:22:10.126|MERGE         |NULL         |NULL         |13194   |100      |100      |
+|5      |2026-12-25 09:22:23.978|WRITE         |Append       |NULL         |50      |NULL     |NULL     |
++-------+-----------------------+--------------+-------------+-------------+--------+---------+---------+
+
++--------+-----------+-----------------+----------------+----------------+
+|numFiles|sizeInBytes|partitionColumns |minReaderVersion|minWriterVersion|
++--------+-----------+-----------------+----------------+----------------+
+|5       |5278342    |[inspection_year]|1               |3               |
++--------+-----------+-----------------+----------------+----------------+
+
